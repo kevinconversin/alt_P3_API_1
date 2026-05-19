@@ -4,6 +4,7 @@ import fastifySwaggerUi from '@fastify/swagger-ui';
 import { serializerCompiler, validatorCompiler, jsonSchemaTransform } from 'fastify-type-provider-zod';
 import { errorHandler } from './config/errorHandler.js';
 import { toolRoutes } from './modules/tools/tools.routes.js';
+import { analyticsRoutes } from './modules/analytics/analytics.routes.js';
 
 export async function buildApp(): Promise<FastifyInstance> {
   const fastify = Fastify({ logger: true });
@@ -26,10 +27,11 @@ export async function buildApp(): Promise<FastifyInstance> {
 
   await fastify.register(fastifySwaggerUi, {
     routePrefix: '/swagger-ui',
-    uiConfig: { docExpansion: 'full', deepLinking: false }
+    uiConfig: { docExpansion: 'list', deepLinking: false }
   });
 
   await fastify.register(toolRoutes, { prefix: '/api/tools' });
+  await fastify.register(analyticsRoutes, { prefix: '/api/analytics' });
 
   return fastify;
 }

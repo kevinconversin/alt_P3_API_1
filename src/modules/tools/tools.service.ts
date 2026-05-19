@@ -1,4 +1,3 @@
-import { stat } from "node:fs";
 import { prisma } from "../../config/database";
 import { PostToolBody, PutToolBody } from "./tools.schema";
 
