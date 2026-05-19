@@ -11,7 +11,7 @@ export function errorHandler(
     return reply.status(400).send({
       statusCode: 400,
       error: 'Validation Error',
-      message: error.issues.map(i => `${i.path.join('.')}: ${i.message}`).join(', ')
+      details: error.issues.map(i => `${i.path.join('.')}: ${i.message}`).join(', ')
     });
   }
 

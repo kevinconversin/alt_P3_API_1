@@ -1,7 +1,21 @@
 import { FastifyInstance } from "fastify";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
-import { getToolByIdController, getToolsController } from "./tools.controller.js";
-import { getToolByIdQuerySchema, getToolResponseSchema, getToolsQuerySchema, getToolsResponseSchema } from "./tools.schema.js";
+import {
+  getToolByIdController,
+  getToolsController,
+  postToolController,
+  putToolController,
+} from "./tools.controller.js";
+import {
+  getToolByIdQuerySchema,
+  getToolResponseSchema,
+  getToolsQuerySchema,
+  getToolsResponseSchema,
+  postToolBodySchema,
+  postToolResponseSchema,
+  putToolBodySchema,
+  putToolResponseSchema,
+} from "./tools.schema.js";
 
 export async function toolRoutes(fastify: FastifyInstance) {
   const api = fastify.withTypeProvider<ZodTypeProvider>();
@@ -30,5 +44,32 @@ export async function toolRoutes(fastify: FastifyInstance) {
       },
     },
     getToolByIdController,
+  );
+
+  api.post(
+    "/",
+    {
+      schema: {
+        body: postToolBodySchema,
+        response: {
+          201: postToolResponseSchema,
+        },
+      },
+    },
+    postToolController,
+  );
+
+  api.put(
+    "/:id",
+    {
+      schema: {
+        params: getToolByIdQuerySchema,
+        body: putToolBodySchema,
+        response: {
+          200: putToolResponseSchema,
+        },
+      },
+    },
+    putToolController,
   );
 }
